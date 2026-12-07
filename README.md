@@ -7,6 +7,10 @@ a cinematic image, and a short **film of the dream itself**.
 > The core promise: *"I just watched my own dream."*
 
 ### Demo
+
+> *"I'm on a subway platform. It's empty — no one else there — just the
+> pressing, swelling sound of a train approaching. I'm scared."*
+
 https://github.com/user-attachments/assets/69fbe534-2c2f-47e4-bb3a-e2a272ed62f7
 
 
