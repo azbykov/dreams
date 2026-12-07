@@ -6,7 +6,7 @@ a cinematic image, and a short **film of the dream itself**.
 
 > The core promise: *"I just watched my own dream."*
 
-<video src="media/demo.mp4" controls width="100%"></video>
+🎬 [Watch the demo](media/demo.mp4)
 
 Not a form-filling dream logger, not a fortune teller, not a therapist. A warm,
 psychologically literate companion with long-term memory of your inner world.
