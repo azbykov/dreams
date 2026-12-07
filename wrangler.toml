@@ -1,0 +1,54 @@
+# Dream Companion — Cloudflare Worker configuration
+#
+# One Worker hosts three entry points:
+#   fetch()     — Telegram webhook + media serving + health
+#   queue()     — async pipeline consumer (dream processing, image/video generation)
+#   scheduled() — hourly morning check-ins (timezone-aware) + weekly insights
+#
+# Secrets (set with `wrangler secret put <NAME>`):
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET,
+#   OPENAI_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_KEY,
+#   REPLICATE_API_TOKEN (optional — video falls back to mock provider without it)
+
+name = "dream-companion"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[vars]
+ENVIRONMENT = "production"
+# Public base URL of this worker, used for serving R2 media to Telegram.
+PUBLIC_BASE_URL = "https://dream-companion.azbykov.workers.dev"
+# Video provider: "replicate" | "mock"
+VIDEO_PROVIDER = "replicate"
+# Replicate model used for text-to-video when VIDEO_PROVIDER=replicate.
+REPLICATE_VIDEO_MODEL = "prunaai/p-video"
+
+# Hot conversation state + idempotency keys (TTL'd; Postgres remains source of truth)
+[[kv_namespaces]]
+binding = "KV"
+id = "da4582b4b65f439ab4e03038aa6738e5"
+
+# Generated media: images, videos, transcribed voice notes, user uploads
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "dream-companion-media"
+
+[[queues.producers]]
+binding = "TASKS"
+queue = "dream-tasks"
+
+[[queues.consumers]]
+queue = "dream-tasks"
+max_batch_size = 3
+max_batch_timeout = 2
+max_retries = 10
+dead_letter_queue = "dream-tasks-dlq"
+
+[triggers]
+# 1) hourly — timezone-aware morning check-ins
+# 2) Sunday 17:00 UTC — weekly insight fan-out
+crons = ["0 * * * *", "0 17 * * SUN"]
