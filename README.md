@@ -6,15 +6,7 @@ a cinematic image, and a short **film of the dream itself**.
 
 > The core promise: *"I just watched my own dream."*
 
-🎬 [Watch the demo](media/demo.mp4)
-
-<!--
-  For an inline player on github.com instead of a download link: after
-  pushing, open the README editor (or a new issue) on GitHub, drag
-  media/demo.mp4 into the text box, and it will give you a
-  https://github.com/user-attachments/assets/... URL — paste that URL on
-  its own line here and GitHub renders a native video player around it.
--->
+<video src="media/demo.mp4" controls width="100%"></video>
 
 Not a form-filling dream logger, not a fortune teller, not a therapist. A warm,
 psychologically literate companion with long-term memory of your inner world.
